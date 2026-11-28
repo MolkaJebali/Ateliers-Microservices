@@ -16,7 +16,7 @@ Architecture Web Distribuée — ESPRIT — A.U. 2026-2027
 
 ## Adaptations par rapport à l'énoncé (à connaître)
 
-1. **Port de la Gateway = 8080**, pas 8085 : le microservice Candidature de ce projet occupe déjà 8085. Swagger unifié : <http://localhost:8080/swagger-ui.html>.
+1. **Port de la Gateway = 8090** : le microservice Candidature occupe 8085 et Oracle utilise 8080 sur cette machine. Swagger unifié : <http://localhost:8090/swagger-ui.html>.
 2. **Ports réels** : Candidat = **8081**, Job = **8082** (l'énoncé donne l'inverse à titre d'exemple).
 3. **Chemins** : les microservices exposent `/api/candidates` et `/api/jobs`, pas `/candidat` ni `/jobs`. La Gateway garde les chemins publics de l'énoncé (`/candidat/**`, `/jobs/**`) et les réécrit avec le filtre `RewritePath` (`/candidat/1` → `/api/candidates/1`). Sans cette réécriture, la Gateway renverrait 404.
 4. **Documentation OpenAPI** : routes dédiées `/candidat/v3/api-docs` → `/v3/api-docs` (déclarées *avant* les routes métier), sinon la réécriture ci-dessus casserait l'agrégation Swagger.
@@ -38,13 +38,13 @@ run-gateway.bat java-dynamic :: Partie 3, Méthode 1
 run-gateway-random.bat       :: profils dynamic + random : Random sur Candidat (Q3)
 ```
 
-Test rapide : `curl http://localhost:8080/jobs` · `curl http://localhost:8080/candidat`
+Test rapide : `curl http://localhost:8090/jobs` · `curl http://localhost:8090/candidat`
 
 ## Partie 3 — Question 2.b : algorithme par défaut
 
 **Réponse attendue : Round Robin.** Spring Cloud LoadBalancer utilise `RoundRobinLoadBalancer` quand rien n'est configuré.
 
-Comment le constater : lancez **deux instances de Candidat** (8081 et 8091), puis envoyez 4-6 fois `GET http://localhost:8080/candidat`. Dans la console de la Gateway, la ligne `ReactiveLoadBalancerClientFilter ... url chosen: http://<ip>:8081/api/candidates` (niveau TRACE, activé dans `application.properties`) alterne **8081, 8091, 8081, 8091…** ; les logs `reactor.netty.http.client` montrent le même alternement dans l'adresse distante.
+Comment le constater : lancez **deux instances de Candidat** (8081 et 8091), puis envoyez 4-6 fois `GET http://localhost:8090/candidat`. Dans la console de la Gateway, la ligne `ReactiveLoadBalancerClientFilter ... url chosen: http://<ip>:8081/api/candidates` (niveau TRACE, activé dans `application.properties`) alterne **8081, 8091, 8081, 8091…** ; les logs `reactor.netty.http.client` montrent le même alternement dans l'adresse distante.
 
 ## Partie 3 — Question 3 : autres algorithmes et Random pour Candidat seul
 
@@ -59,8 +59,8 @@ Test : mêmes requêtes sur `/candidat` → l'ordre des ports n'est plus réguli
 
 ## Partie 4
 
-- Portail : <http://localhost:8080/swagger-ui.html>, liste déroulante « Candidat » / « Job ».
-- Collection : `Atelier_API_Gateway.postman_collection.json` (variable `gateway` = `http://localhost:8080`). Contient 3 requêtes Candidat (POST, liste, GET par id), 2 Job, 2 api-docs, chacune avec des tests de statut.
+- Portail : <http://localhost:8090/swagger-ui.html>, liste déroulante « Candidat » / « Job ».
+- Collection : `Atelier_API_Gateway.postman_collection.json` (variable `gateway` = `http://localhost:8090`). Contient 3 requêtes Candidat (POST, liste, GET par id), 2 Job, 2 api-docs, chacune avec des tests de statut.
 
 ## Checklist du rendu (à faire sur votre machine)
 

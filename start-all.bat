@@ -23,8 +23,8 @@ start "MS4 - Meeting (8083)" cmd /c "run-meeting.bat"
 echo 5. Lancement de MS5 - Notification (:8084)...
 start "MS5 - Notification (8084)" cmd /c "run-notification.bat"
 
-echo 6. Lancement de l API Gateway (:8080)...
-start "API Gateway (8080)" cmd /c "run-gateway.bat"
+echo 6. Lancement de l API Gateway (:8090)...
+start "API Gateway (8090)" cmd /c "run-gateway.bat"
 
 echo ============================================================
 echo Tous les microservices ont ete lances !
@@ -34,6 +34,6 @@ echo - Job          : http://localhost:8082/swagger-ui.html
 echo - Meeting      : http://localhost:8083/swagger-ui
 echo - Notification : http://localhost:8084/swagger-ui
 echo - Candidature  : http://localhost:8085/mic3/candidature/hello
-echo - Gateway      : http://localhost:8080/swagger-ui.html
+echo - Gateway      : http://localhost:8090/swagger-ui.html
 echo ============================================================
 pause
