@@ -82,9 +82,3 @@ Captures du portail Swagger unifié, avec chaque définition sélectionnée :
 
 ![Documentation Candidat via le Gateway](docs/images/swagger-candidat.png)
 
-## Checklist du rendu (à faire sur votre machine)
-
-- [x] Captures des logs Gateway montrant les deux instances Candidat (8081 et 8091) → **Q2.b** (`docs/images/q2b-round-robin-8081.png`, `docs/images/q2b-round-robin-8091.png`)
-- [x] Captures des logs avec Random actif montrant les instances Candidat 8081 et 8091 → **Q3** (`docs/images/q3-random-8081.png`, `docs/images/q3-random-8091.png`)
-- [x] Captures du portail Swagger unifié affichant les définitions Candidat et Job → **Partie 4** (`docs/images/swagger-candidat.png`, `docs/images/swagger-job.png`)
-- [ ] Collection Postman exportée : le fichier fourni est prêt, ré-exportez-le depuis Postman après exécution si vous voulez y inclure vos résultats
