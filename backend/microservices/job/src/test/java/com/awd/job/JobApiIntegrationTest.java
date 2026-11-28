@@ -1,9 +1,11 @@
 package com.awd.job;
 
+import com.awd.job.producer.JobProducer;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
@@ -11,6 +13,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.mockito.Mockito.verify;
 
 /** Runs against in-memory H2 (see src/test/resources/application.properties), no MySQL needed. */
 @SpringBootTest
@@ -23,6 +26,9 @@ class JobApiIntegrationTest {
 
     @Autowired
     private ObjectMapper mapper;
+
+    @MockBean
+    private JobProducer jobProducer;
 
     private long post(String url, String body) throws Exception {
         String json = mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post(url).contentType(MediaType.APPLICATION_JSON).content(body))
@@ -45,6 +51,7 @@ class JobApiIntegrationTest {
     void createJobAndReadItWithItsCategory() throws Exception {
         long cat = category("Software Development");
         long id = job("Java Developer", true, "2026-09-01", cat);
+        verify(jobProducer).envoyerNotification("Nouvelle offre disponible : Java Developer");
 
         mvc.perform(get("/api/jobs/" + id))
                 .andExpect(status().isOk())

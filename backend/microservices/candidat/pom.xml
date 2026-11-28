@@ -45,6 +45,11 @@
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-openfeign</artifactId>
         </dependency>
+        <!-- Atelier RabbitMQ : communication AMQP -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-amqp</artifactId>
+        </dependency>
         <!-- Atelier Actuator : observabilite (health, info, metrics, loggers) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

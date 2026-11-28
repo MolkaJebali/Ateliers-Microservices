@@ -66,6 +66,10 @@ Le service Candidat appelle le service Job sur `http://localhost:8082` via OpenF
 
 Les identifiants favoris sont stockés côté Candidat ; les détails des offres restent gérés par Job. Voir le [guide de l’atelier OpenFeign](./ateliers/atelier3-openfeign/README.md).
 
+## 🔄 Communication asynchrone avec RabbitMQ
+
+Après la création et la sauvegarde d’une offre, Job publie un message texte dans la file durable `jobQueue`. Candidat déclare la file et affiche les messages consommés. Démarrer RabbitMQ avant Candidat et Job ; configuration par défaut : `localhost:5672`, `guest` / `guest`. Voir le [guide de l’atelier RabbitMQ](./ateliers/atelier4-rabbitmq/README.md).
+
 ## 🧪 Tests et Validation
 
 Tous les tests d'intégration et unitaires ont été exécutés et validés avec succès :
