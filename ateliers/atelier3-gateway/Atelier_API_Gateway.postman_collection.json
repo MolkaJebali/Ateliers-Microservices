@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Atelier API Gateway",
-    "description": "Atelier 6 AWD - requetes testees a travers la Gateway (http://localhost:8090). Ordre : lancer Eureka, Candidat, Job (MySQL demarre), Gateway ; puis executer le dossier Candidat dans l'ordre (le POST cree le candidat utilise par le GET /{id}, la base H2 etant vide au demarrage).",
+    "description": "Atelier 3 AWD - requetes testees a travers la Gateway (http://localhost:8090). Ordre : lancer Eureka, Candidat, Job (MySQL demarre), Gateway ; puis executer le dossier Candidat dans l'ordre (le POST cree le candidat utilise par le GET /{id}, la base H2 etant vide au demarrage).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [

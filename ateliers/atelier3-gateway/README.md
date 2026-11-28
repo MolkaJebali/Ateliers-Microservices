@@ -1,9 +1,9 @@
-# Atelier 6 — Implémentation « API Gateway »
+# Atelier 3 — Implémentation « API Gateway »
 
 Architecture Web Distribuée — ESPRIT — A.U. 2026-2027
 **Équipe :** Molka Jebali, Zeineb Arfaoui
 
-> **État de ce livrable** : le Gateway a été compilé et vérifié avec `mvnw clean verify`. Le portail Swagger unifié et les routes de documentation de Job et Candidat ont également été testés localement. Les captures déjà obtenues sont intégrées ci-dessous ; les preuves du load balancing et l'exécution Postman restent à ajouter.
+> **État de ce livrable** : le Gateway a été compilé et vérifié avec `mvnw clean verify`. Le portail Swagger unifié et les routes de documentation de Job et Candidat ont également été testés localement. Les preuves du load balancing et du portail Swagger sont intégrées ci-dessous. La collection Postman est fournie ; l'export des résultats après exécution reste facultatif.
 
 ## Ce qui a été fait
 

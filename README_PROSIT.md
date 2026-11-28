@@ -64,11 +64,11 @@ Le service Candidat appelle le service Job sur `http://localhost:8082` via OpenF
 - `POST /api/candidates/{id}/favorite-jobs/{jobId}` ajoute un favori existant.
 - `GET /api/candidates/{id}/favorite-jobs` retourne les offres favorites.
 
-Les identifiants favoris sont stockés côté Candidat ; les détails des offres restent gérés par Job. Voir le [guide de l’atelier OpenFeign](./ateliers/atelier3-openfeign/README.md).
+Les identifiants favoris sont stockés côté Candidat ; les détails des offres restent gérés par Job. Voir le [guide de l’atelier OpenFeign](./ateliers/atelier4-openfeign/README.md).
 
 ## 🔄 Communication asynchrone avec RabbitMQ
 
-Après la création et la sauvegarde d’une offre, Job publie un message texte dans la file durable `jobQueue`. Candidat déclare la file et affiche les messages consommés. Démarrer RabbitMQ avant Candidat et Job ; configuration par défaut : `localhost:5672`, `guest` / `guest`. Voir le [guide de l’atelier RabbitMQ](./ateliers/atelier4-rabbitmq/README.md).
+Après la création et la sauvegarde d’une offre, Job publie un message texte dans la file durable `jobQueue`. Candidat déclare la file et affiche les messages consommés. Démarrer RabbitMQ avant Candidat et Job ; configuration par défaut : `localhost:5672`, `guest` / `guest`. Voir le [guide de l’atelier RabbitMQ](./ateliers/atelier5-rabbitmq/README.md).
 
 ## 🧪 Tests et Validation
 

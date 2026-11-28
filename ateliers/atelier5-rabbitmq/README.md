@@ -1,4 +1,4 @@
-# Atelier RabbitMQ — Notifications Job–Candidat
+# Atelier 5 — RabbitMQ : notifications Job–Candidat
 
 Lorsqu’une offre est créée dans Job, le service publie un message texte dans la file durable `jobQueue`. Le service Candidat déclare cette file, consomme les messages et affiche les notifications dans sa console.
 

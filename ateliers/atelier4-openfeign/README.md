@@ -1,4 +1,4 @@
-# Atelier OpenFeign — Communication synchrone Job–Candidat
+# Atelier 4 — OpenFeign : communication synchrone Job–Candidat
 
 Le service Candidat utilise un client HTTP déclaratif OpenFeign pour appeler le service Job. Les objets `JobDTO` reçus de Job ne sont pas persistés dans Candidat.
 

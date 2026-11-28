@@ -186,9 +186,9 @@ Pop-Location
 
 - [Atelier 1 — Eureka Server](ateliers/atelier1-eureka/README.md)
 - [Atelier 2 — Actuator](ateliers/atelier2-actuator/README.md)
-- [Atelier 3 — OpenFeign](ateliers/atelier3-openfeign/README.md)
-- [Atelier 4 — RabbitMQ](ateliers/atelier4-rabbitmq/README.md)
-- [Atelier 6 — API Gateway](ateliers/atelier6-gateway/README.md)
+- [Atelier 3 — API Gateway](ateliers/atelier3-gateway/README.md)
+- [Atelier 4 — OpenFeign](ateliers/atelier4-openfeign/README.md)
+- [Atelier 5 — RabbitMQ](ateliers/atelier5-rabbitmq/README.md)
 
 Les captures de validation sont rangées dans les dossiers `docs/images` de chaque atelier. Les diagrammes du projet se trouvent dans `documentation/diagrams`.
 
