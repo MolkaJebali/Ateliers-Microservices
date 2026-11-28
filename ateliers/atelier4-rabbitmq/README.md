@@ -23,4 +23,10 @@ Créer une catégorie puis une offre via Job, par exemple `POST http://localhost
 
 La console Job confirme l’envoi de `Nouvelle offre disponible : Développeur Java`. La console Candidat affiche la notification consommée. Si Candidat est arrêté après la déclaration de la file, les nouveaux messages peuvent rester en attente dans RabbitMQ jusqu’à son redémarrage.
 
+Validation locale : Job a publié `Nouvelle offre disponible : Test RabbitMQ 20261128` après la création de l'offre ID 3 ; une instance Candidat a reçu le même message depuis `jobQueue`.
+
+![Publication de la notification RabbitMQ par Job](docs/images/rabbitmq-job-published.png)
+
+![Réception de la notification RabbitMQ par Candidat](docs/images/rabbitmq-candidat-consumed.png)
+
 Cette démonstration utilise un `String` et l’exchange par défaut. La sauvegarde en base et la publication ne forment pas une transaction atomique. Les tests d’intégration remplacent le producteur par un mock et désactivent le listener afin de ne pas dépendre d’un broker local.
