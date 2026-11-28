@@ -3,13 +3,13 @@
 Architecture Web Distribuée — ESPRIT — A.U. 2026-2027
 **Équipe :** Molka Jebali, Zeineb Arfaoui
 
-> **État de ce livrable** : le code, les configurations et la collection Postman sont fournis. Ils n'ont **pas pu être compilés ni exécutés** au moment de leur écriture (accès à Maven Central impossible dans l'environnement de rédaction). Les captures et logs demandés comme rendu sont donc **à produire sur votre machine** (checklist en bas). Les réponses 2.b et 3 ci-dessous sont la réponse attendue d'après la documentation Spring ; **vérifiez-les avec vos propres logs** avant de rendre.
+> **État de ce livrable** : le Gateway a été compilé et vérifié avec `mvnw clean verify`. Le portail Swagger unifié et les routes de documentation de Job et Candidat ont également été testés localement. Les captures déjà obtenues sont intégrées ci-dessous ; les preuves du load balancing et l'exécution Postman restent à ajouter.
 
 ## Ce qui a été fait
 
 | Partie | Contenu | Fichier(s) |
 |---|---|---|
-| 1 | Projet Spring Boot 3.2.5 / Cloud 2023.0.4 (mêmes versions que Candidat et Job) avec `spring-cloud-starter-gateway` + `spring-cloud-starter-netflix-eureka-client`, `@EnableDiscoveryClient` (`@EnableEurekaClient` n'existe plus) | `backend/gateway/pom.xml`, `GatewayApplication.java` |
+| 1 | Projet Spring Boot 3.2.12 / Cloud 2023.0.4 avec `spring-cloud-starter-gateway` + `spring-cloud-starter-netflix-eureka-client`, `@EnableDiscoveryClient` (`@EnableEurekaClient` n'existe plus) | `backend/gateway/pom.xml`, `GatewayApplication.java` |
 | 2 | Routes **statiques** — Méthode 1 (classe Java, profil `java-static`) et Méthode 2 (properties, profil `static`) | `GatewayRoutesConfig.java`, `application-static.properties` |
 | 3 | Routes **dynamiques** `lb://candidat`, `lb://job` — Méthode 1 (profil `java-dynamic`) et Méthode 2 (profil par défaut `dynamic`) ; logs DEBUG ; load balancer Random pour Candidat seul | `application-dynamic.properties`, `LoadBalancerConfig.java`, `CandidatLoadBalancerConfig.java` |
 | 4 | Portail Swagger unifié (springdoc **webflux**-ui, la Gateway étant réactive) + collection Postman | `application.properties`, `Atelier_API_Gateway.postman_collection.json` |
@@ -46,6 +46,14 @@ Test rapide : `curl http://localhost:8090/jobs` · `curl http://localhost:8090/c
 
 Comment le constater : lancez **deux instances de Candidat** (8081 et 8091), puis envoyez 4-6 fois `GET http://localhost:8090/candidat`. Dans la console de la Gateway, la ligne `ReactiveLoadBalancerClientFilter ... url chosen: http://<ip>:8081/api/candidates` (niveau TRACE, activé dans `application.properties`) alterne **8081, 8091, 8081, 8091…** ; les logs `reactor.netty.http.client` montrent le même alternement dans l'adresse distante.
 
+Validation locale : six appels `GET /candidat` via la Gateway ont tous répondu HTTP 200, avec les instances sélectionnées dans l'ordre **8081 → 8091 → 8081 → 8091 → 8081 → 8091**.
+
+Captures des requêtes traitées par chaque instance :
+
+![Requête Gateway traitée par Candidat sur le port 8081](docs/images/q2b-round-robin-8081.png)
+
+![Requête Gateway traitée par Candidat sur le port 8091](docs/images/q2b-round-robin-8091.png)
+
 ## Partie 3 — Question 3 : autres algorithmes et Random pour Candidat seul
 
 Algorithmes existants : **Round Robin** (défaut), **Random**, et — historiquement via Netflix Ribbon — Weighted Response Time, Zone Avoidance, Best Available, Availability Filtering. Spring Cloud LoadBalancer fournit nativement `RoundRobinLoadBalancer` et `RandomLoadBalancer` ; les autres sont à écrire soi-même (`ReactorServiceInstanceLoadBalancer`) ou à obtenir via une extension (zone-preference, same-instance-preference, weighted…).
@@ -57,14 +65,26 @@ Configuration réalisée :
 
 Test : mêmes requêtes sur `/candidat` → l'ordre des ports n'est plus régulier (ex. 8081, 8081, 8091, 8081…). Sur `/jobs` (deux instances de Job à lancer si vous voulez le vérifier), l'alternement Round Robin reste.
 
+Validation locale avec le profil `random` : les logs Gateway montrent des requêtes Candidat envoyées aux deux instances (8081 et 8091). Les captures sont recadrées sur les lignes `url chosen` afin de ne pas exposer les cookies de session.
+
+![Random sélectionne l'instance Candidat sur le port 8081](docs/images/q3-random-8081.png)
+
+![Random sélectionne l'instance Candidat sur le port 8091](docs/images/q3-random-8091.png)
+
 ## Partie 4
 
 - Portail : <http://localhost:8090/swagger-ui.html>, liste déroulante « Candidat » / « Job ».
 - Collection : `Atelier_API_Gateway.postman_collection.json` (variable `gateway` = `http://localhost:8090`). Contient 3 requêtes Candidat (POST, liste, GET par id), 2 Job, 2 api-docs, chacune avec des tests de statut.
 
+Captures du portail Swagger unifié, avec chaque définition sélectionnée :
+
+![Documentation Job via le Gateway](docs/images/swagger-job.png)
+
+![Documentation Candidat via le Gateway](docs/images/swagger-candidat.png)
+
 ## Checklist du rendu (à faire sur votre machine)
 
-- [ ] Capture des logs Gateway montrant l'alternement d'instances → **Q2.b** (`docs/images/q2b-round-robin.png`)
-- [ ] Capture des logs avec Random actif sur Candidat → **Q3** (`docs/images/q3-random.png`)
-- [ ] Capture du portail Swagger unifié affichant Candidat et Job → **Partie 4** (`docs/images/swagger-unifie.png`)
+- [x] Captures des logs Gateway montrant les deux instances Candidat (8081 et 8091) → **Q2.b** (`docs/images/q2b-round-robin-8081.png`, `docs/images/q2b-round-robin-8091.png`)
+- [x] Captures des logs avec Random actif montrant les instances Candidat 8081 et 8091 → **Q3** (`docs/images/q3-random-8081.png`, `docs/images/q3-random-8091.png`)
+- [x] Captures du portail Swagger unifié affichant les définitions Candidat et Job → **Partie 4** (`docs/images/swagger-candidat.png`, `docs/images/swagger-job.png`)
 - [ ] Collection Postman exportée : le fichier fourni est prêt, ré-exportez-le depuis Postman après exécution si vous voulez y inclure vos résultats
