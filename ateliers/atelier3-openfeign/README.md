@@ -27,3 +27,15 @@ GET  http://localhost:8081/api/candidates/1/favorite-jobs
 ```
 
 Le client Feign cible `http://localhost:8082`, conformément à la structure originale de l’atelier. Les tests d’intégration remplacent ce client distant par un mock afin de rester indépendants des services en cours d’exécution.
+
+Preuve de l'appel OpenFeign depuis Candidat : la liste d'offres renvoyée par Job contient l'offre de test `Offre test OpenFeign 20261128 1811` (ID 1).
+
+![Liste des offres Job récupérée par Candidat avec OpenFeign](docs/images/openfeign-jobs-list.png)
+
+La consultation d'une offre par son identifiant passe également par OpenFeign.
+
+![Détail de l'offre Job ID 1 récupéré par Candidat avec OpenFeign](docs/images/openfeign-job-by-id.png)
+
+Enfin, l'offre Job ID 1 est ajoutée aux favoris du candidat ID 1 et apparaît dans sa liste.
+
+![Offre Job ID 1 dans les favoris du candidat ID 1](docs/images/openfeign-favorite-jobs.png)
