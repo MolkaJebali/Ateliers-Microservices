@@ -1,0 +1,252 @@
+{
+  "info": {
+    "name": "Atelier API Gateway",
+    "description": "Atelier 6 AWD - requetes testees a travers la Gateway (http://localhost:8080). Ordre : lancer Eureka, Candidat, Job (MySQL demarre), Gateway ; puis executer le dossier Candidat dans l'ordre (le POST cree le candidat utilise par le GET /{id}, la base H2 etant vide au demarrage).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Candidat (via Gateway -> lb://candidat)",
+      "item": [
+        {
+          "name": "POST /candidat - creer un candidat",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 201\", function () { pm.response.to.have.status(201); });",
+                  "const c = pm.response.json();",
+                  "pm.test(\"id present\", function () { pm.expect(c.id).to.exist; });",
+                  "pm.collectionVariables.set(\"candidatId\", c.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/candidat",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "candidat"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Molka\",\n  \"lastname\": \"Jebali\",\n  \"email\": \"molka.{{$timestamp}}@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /candidat - liste",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Corps = tableau\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/candidat",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "candidat"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /candidat/{id}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Bon id\", function () { pm.expect(String(pm.response.json().id)).to.eql(String(pm.collectionVariables.get(\"candidatId\"))); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/candidat/{{candidatId}}",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "candidat",
+                "{{candidatId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Job (via Gateway -> lb://job)",
+      "item": [
+        {
+          "name": "GET /jobs - liste",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Corps = tableau\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/jobs",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "jobs"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /jobs/1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"id = 1\", function () { pm.expect(pm.response.json().id).to.eql(1); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/jobs/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "jobs",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Documentation OpenAPI (via Gateway)",
+      "item": [
+        {
+          "name": "GET /candidat/v3/api-docs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"OpenAPI 3\", function () { pm.expect(pm.response.json().openapi).to.match(/^3\\./); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/candidat/v3/api-docs",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "candidat",
+                "v3",
+                "api-docs"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /jobs/v3/api-docs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"OpenAPI 3\", function () { pm.expect(pm.response.json().openapi).to.match(/^3\\./); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway}}/jobs/v3/api-docs",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "jobs",
+                "v3",
+                "api-docs"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "candidatId",
+      "value": "1"
+    }
+  ]
+}
