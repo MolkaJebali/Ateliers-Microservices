@@ -2,8 +2,10 @@ package com.awd.candidat.service;
 
 import com.awd.candidat.dto.CandidateRequest;
 import com.awd.candidat.dto.CandidateResponse;
+import com.awd.candidat.dto.JobDTO;
 import com.awd.candidat.entity.Address;
 import com.awd.candidat.entity.Candidate;
+import com.awd.candidat.client.JobClient;
 import com.awd.candidat.exception.ConflictException;
 import com.awd.candidat.exception.ResourceNotFoundException;
 import com.awd.candidat.mapper.CandidatMapper;
@@ -19,10 +21,13 @@ public class CandidateService {
 
     private final CandidateRepository candidateRepository;
     private final AddressService addressService;
+    private final JobClient jobClient;
 
-    public CandidateService(CandidateRepository candidateRepository, AddressService addressService) {
+    public CandidateService(CandidateRepository candidateRepository, AddressService addressService,
+                            JobClient jobClient) {
         this.candidateRepository = candidateRepository;
         this.addressService = addressService;
+        this.jobClient = jobClient;
     }
 
     @Transactional(readOnly = true)
@@ -85,6 +90,29 @@ public class CandidateService {
         Candidate candidate = getCandidate(candidateId);
         candidate.setAddress(null);
         return CandidatMapper.toResponse(candidateRepository.saveAndFlush(candidate));
+    }
+
+    @Transactional(readOnly = true)
+    public List<JobDTO> getJobs() {
+        return jobClient.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public JobDTO getJobById(Long id) {
+        return jobClient.findById(id);
+    }
+
+    @Transactional(readOnly = true)
+    public List<JobDTO> getFavoriteJobs(Long candidateId) {
+        return getCandidate(candidateId).getFavoriteJobs().stream()
+                .map(jobClient::findById)
+                .toList();
+    }
+
+    public void saveFavoriteJob(Long candidateId, Long jobId) {
+        Candidate candidate = getCandidate(candidateId);
+        candidate.getFavoriteJobs().add(jobId);
+        candidateRepository.save(candidate);
     }
 
     private Candidate getCandidate(Long id) {

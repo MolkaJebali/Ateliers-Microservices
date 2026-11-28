@@ -56,10 +56,20 @@ Pour le service **Candidat (MS1)** :
 
 ---
 
+## 🔗 Communication synchrone avec OpenFeign
+
+Le service Candidat appelle le service Job sur `http://localhost:8082` via OpenFeign :
+
+- `GET /api/candidates/jobs` et `GET /api/candidates/jobs/{id}` exposent les offres de Job.
+- `POST /api/candidates/{id}/favorite-jobs/{jobId}` ajoute un favori existant.
+- `GET /api/candidates/{id}/favorite-jobs` retourne les offres favorites.
+
+Les identifiants favoris sont stockés côté Candidat ; les détails des offres restent gérés par Job. Voir le [guide de l’atelier OpenFeign](./ateliers/atelier3-openfeign/README.md).
+
 ## 🧪 Tests et Validation
 
 Tous les tests d'intégration et unitaires ont été exécutés et validés avec succès :
-- **Candidat** : 8/8 tests passés avec succès (`BUILD SUCCESS`).
+- **Candidat** : 10/10 tests passés avec succès (`BUILD SUCCESS`).
 - **Job** : 7/7 tests passés avec succès (`BUILD SUCCESS`).
 - **Candidature** : 1/1 test passé avec succès (`BUILD SUCCESS`).
 - **Meeting** : 4/4 tests passés avec succès (Node.js test runner).

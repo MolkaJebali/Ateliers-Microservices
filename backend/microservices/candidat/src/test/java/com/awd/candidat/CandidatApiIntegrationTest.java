@@ -1,10 +1,13 @@
 package com.awd.candidat;
 
+import com.awd.candidat.client.JobClient;
+import com.awd.candidat.dto.JobDTO;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
@@ -12,6 +15,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.mockito.Mockito.when;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -23,6 +27,9 @@ class CandidatApiIntegrationTest {
 
     @Autowired
     private ObjectMapper mapper;
+
+    @MockBean
+    private JobClient jobClient;
 
     private static final String CANDIDATE_WITH_ADDRESS = """
             {"firstname":"Badia","lastname":"Abouhdid","email":"badia@example.com",
@@ -130,6 +137,46 @@ class CandidatApiIntegrationTest {
         mvc.perform(delete("/api/candidates/" + id)).andExpect(status().isNoContent());
         mvc.perform(get("/api/candidates/" + id)).andExpect(status().isNotFound());
         mvc.perform(get("/api/addresses")).andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
+    void proxiesJobListAndDetailsThroughFeign() throws Exception {
+        JobDTO job = new JobDTO(7L, "Java Developer", true);
+        when(jobClient.findAll()).thenReturn(java.util.List.of(job));
+        when(jobClient.findById(7L)).thenReturn(job);
+
+        mvc.perform(get("/api/candidates/jobs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(7))
+                .andExpect(jsonPath("$[0].name").value("Java Developer"))
+                .andExpect(jsonPath("$[0].available").value(true));
+
+        mvc.perform(get("/api/candidates/jobs/7"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(7))
+                .andExpect(jsonPath("$.name").value("Java Developer"));
+    }
+
+    @Test
+    void savesAndReturnsDistinctFavoriteJobs() throws Exception {
+        long candidateId = post("/api/candidates",
+                "{\"firstname\":\"Molka\",\"lastname\":\"Jebali\",\"email\":\"molka@example.com\"}");
+        JobDTO job = new JobDTO(7L, "Java Developer", true);
+        when(jobClient.findById(7L)).thenReturn(job);
+
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+                        .post("/api/candidates/" + candidateId + "/favorite-jobs/7"))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Job saved as favorite successfully."));
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+                        .post("/api/candidates/" + candidateId + "/favorite-jobs/7"))
+                .andExpect(status().isOk());
+
+        mvc.perform(get("/api/candidates/" + candidateId + "/favorite-jobs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(7))
+                .andExpect(jsonPath("$[0].name").value("Java Developer"));
     }
 
     @Test
