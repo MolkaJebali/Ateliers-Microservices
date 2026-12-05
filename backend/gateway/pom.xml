@@ -47,6 +47,15 @@
             <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+        </dependency>
+
         <!-- Partie 4 : portail Swagger unique. La Gateway est reactive (WebFlux),
              donc on utilise la variante webflux-ui (et non webmvc-ui comme les microservices). -->
         <dependency>
