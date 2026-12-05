@@ -28,7 +28,8 @@ flowchart LR
 |---|---|---:|---|
 | Eureka Server | Spring Boot / Spring Cloud | 8761 | Registre des services : [dashboard](http://localhost:8761) |
 | API Gateway | Spring Cloud Gateway | 8090 | Routage, équilibrage de charge et Swagger unifié : [Swagger UI](http://localhost:8090/swagger-ui.html) |
-| Candidat | Spring Boot, H2 | 8081, seconde instance optionnelle sur 8091 | Gestion des candidats et adresses, OpenFeign, consommateur RabbitMQ : [API](http://localhost:8081/swagger-ui.html) |
+| Keycloak (ateliers 6 et 7) | Serveur OAuth 2.0 / OpenID Connect | 8089 | Émet les JWT vérifiés par la Gateway et Candidat |
+| Candidat | Spring Boot, H2 | 8081, seconde instance optionnelle sur 8091 | API protégée par JWT et rôles Keycloak, OpenFeign, consommateur RabbitMQ : [API](http://localhost:8081/swagger-ui.html) |
 | Job | Spring Boot, MySQL | 8082 | Gestion des offres et catégories, client RabbitMQ : [API](http://localhost:8082/swagger-ui.html) |
 | Candidature | Spring Boot | 8085 | Service enregistré dans Eureka : [endpoint de test](http://localhost:8085/mic3/candidature/hello) |
 | Meeting | Node.js / Express | 8083 | Squelette avec endpoint de test et Swagger : [Swagger UI](http://localhost:8083/swagger-ui) |
@@ -44,7 +45,7 @@ Les services enregistrés dans Eureka portent les noms `CANDIDAT`, `JOB`, `CANDI
 - **Observabilité** via Actuator : santé, informations, métriques et niveaux de logs pour les services concernés.
 - **Communication synchrone** avec OpenFeign : Candidat récupère les offres de Job et peut les associer aux favoris d'un candidat.
 - **Communication asynchrone** avec RabbitMQ : la création d'une offre publie une notification dans `jobQueue`, consommée par Candidat.
-- **API Gateway** : routes dynamiques résolues par Eureka, équilibrage Round Robin par défaut, stratégie Random pour Candidat en mode démonstration, et portail Swagger agrégé pour Candidat et Job.
+- **API Gateway** : routes dynamiques résolues par Eureka, équilibrage Round Robin par défaut, stratégie Random pour Candidat en mode démonstration, portail Swagger agrégé pour Candidat et Job, et validation des JWT Keycloak. Candidat vérifie également les JWT et applique les rôles `user` et `admin`.
 - **Meeting** et **Notification** sont actuellement des bases de service avec endpoints de démonstration ; leur logique métier est à compléter.
 
 ## Prérequis
@@ -52,6 +53,8 @@ Les services enregistrés dans Eureka portent les noms `CANDIDAT`, `JOB`, `CANDI
 - Windows PowerShell et Java. Les scripts `.bat` configurent actuellement `JAVA_HOME` sur `C:\Program Files\Java\jdk-19` ; adaptez cette valeur dans les scripts si Java est installé ailleurs.
 - MySQL local sur le port `3306` (la configuration fournie utilise `root` sans mot de passe).
 - RabbitMQ local sur `localhost:5672` (configuration par défaut : `guest` / `guest`).
+- Pour l’atelier Keycloak, une instance Keycloak accessible sur `localhost:8089` et un client `gateway` configuré en *Client Credentials* ; suivre le [guide de l’atelier 6](ateliers/atelier6-keycloak-gateway/README.md).
+- Pour l’atelier 7, le realm doit aussi contenir le client `candidat-service`, les rôles `user`/`admin` et les utilisateurs de test ; suivre le [guide de l’atelier 7](ateliers/atelier7-keycloak-microservice/README.md).
 - Node.js 18+ et npm pour Meeting.
 - Python 3.11+ et pip pour Notification.
 
@@ -119,7 +122,7 @@ Les autres scripts disponibles sont `run-candidature.bat`, `run-meeting.bat` et 
 - Routes chargées : <http://localhost:8090/actuator/gateway/routes>
 - Documentation OpenAPI via Gateway : `/candidat/v3/api-docs` et `/jobs/v3/api-docs`
 
-La stratégie par défaut est Round Robin. Pour la démonstration Random sur Candidat, arrêter le Gateway normal et lancer `run-gateway-random.bat`. Les deux instances Candidat doivent être enregistrées dans Eureka.
+Les routes métier et Swagger exigent un JWT Keycloak ; voir le [guide de l’atelier 6](ateliers/atelier6-keycloak-gateway/README.md) pour configurer le realm et tester les accès. La stratégie par défaut est Round Robin. Pour la démonstration Random sur Candidat, arrêter le Gateway normal et lancer `run-gateway-random.bat`. Les deux instances Candidat doivent être enregistrées dans Eureka.
 
 Le port Gateway est `8090` : le port `8080` est utilisé par d'autres logiciels sur l'environnement de développement d'origine.
 
@@ -189,6 +192,8 @@ Pop-Location
 - [Atelier 3 — API Gateway](ateliers/atelier3-gateway/README.md)
 - [Atelier 4 — OpenFeign](ateliers/atelier4-openfeign/README.md)
 - [Atelier 5 — RabbitMQ](ateliers/atelier5-rabbitmq/README.md)
+- [Atelier 6 — Sécurisation de la Gateway avec Keycloak](ateliers/atelier6-keycloak-gateway/README.md)
+- [Atelier 7 — Sécurisation du microservice Candidat avec Keycloak](ateliers/atelier7-keycloak-microservice/README.md)
 
 Les captures de validation sont rangées dans les dossiers `docs/images` de chaque atelier. Les diagrammes du projet se trouvent dans `documentation/diagrams`.
 
