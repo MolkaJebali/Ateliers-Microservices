@@ -150,6 +150,67 @@ docker run -d --name candidat1 -p 8082:8081 <username>/demo:v1.0
 curl http://localhost:8082/api/candidates
 ```
 
+## Atelier 9 - Docker Compose
+
+Le fichier [docker-compose.yml](docker-compose.yml) orchestre Eureka, Candidat, Job, Gateway, MySQL, RabbitMQ et Keycloak.
+
+Depuis la racine du dépôt, démarrer toute l’application :
+
+```powershell
+$env:DOCKER_USERNAME="<username>"
+docker compose up --build -d
+docker compose ps
+docker compose logs -f
+```
+
+Accès locaux :
+
+```text
+Eureka :    http://localhost:8761
+Gateway :   http://localhost:8090/swagger-ui.html
+Candidat :  http://localhost:8081/swagger-ui.html
+Job :       http://localhost:8082/swagger-ui.html
+RabbitMQ :  http://localhost:15672
+Keycloak :  http://localhost:8089
+MySQL :     localhost:3306
+```
+
+Arrêter les conteneurs :
+
+```powershell
+docker compose down
+```
+
+Conserver les volumes MySQL et Keycloak au redémarrage :
+
+```powershell
+docker compose down
+docker compose up --build -d
+```
+
+Supprimer aussi les données persistantes :
+
+```powershell
+docker compose down -v
+```
+
+Publier toutes les images sur Docker Hub :
+
+```powershell
+docker login
+$env:DOCKER_USERNAME="<username>"
+docker compose build
+docker compose push
+```
+
+Sur KillerCoda, récupérer le fichier Compose sans les sections `build`, puis remplacer les noms d’images par celles publiées sur Docker Hub. Démarrer ensuite :
+
+```bash
+docker compose up -d
+docker compose ps
+docker compose logs
+```
+
 ## Utilisation rapide
 
 ### API Gateway
