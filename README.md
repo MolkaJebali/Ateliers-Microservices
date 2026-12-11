@@ -112,6 +112,44 @@ Démarrer Eureka avant les services qui s'y enregistrent, puis démarrer les mic
 
 Les autres scripts disponibles sont `run-candidature.bat`, `run-meeting.bat` et `run-notification.bat`. Pour démarrer une deuxième instance de Candidat sur le port 8091, utiliser `run-candidat-2.bat`.
 
+## Atelier 8 - Dockerisation du microservice Candidat
+
+Depuis la racine du dépôt, construire l'image locale :
+
+```powershell
+docker build -t demo .
+```
+
+Le Dockerfile utilise Maven et Java 17 dans une première étape de build, puis lance uniquement le JAR Spring Boot avec une image JRE légère.
+
+Démarrer le conteneur :
+
+```powershell
+docker run -d --name demoContainer -p 8083:8081 demo
+```
+
+Tester le microservice :
+
+```powershell
+curl http://localhost:8083/api/candidates
+```
+
+Pour publier l'image sur Docker Hub :
+
+```powershell
+docker login
+docker tag demo <username>/demo:v1.0
+docker push <username>/demo:v1.0
+```
+
+Sur KillerCoda ou toute autre machine Docker :
+
+```bash
+docker pull <username>/demo:v1.0
+docker run -d --name candidat1 -p 8082:8081 <username>/demo:v1.0
+curl http://localhost:8082/api/candidates
+```
+
 ## Utilisation rapide
 
 ### API Gateway

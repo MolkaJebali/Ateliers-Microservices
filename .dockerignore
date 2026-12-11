@@ -1,0 +1,7 @@
+**/.git
+**/.idea
+**/.vscode
+**/target
+**/node_modules
+**/__pycache__
+**/*.log
