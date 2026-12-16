@@ -114,7 +114,7 @@ Les autres scripts disponibles sont `run-candidature.bat`, `run-meeting.bat` et 
 
 ## Atelier 8 - Dockerisation du microservice Candidat
 
-Depuis la racine du dépôt, construire l'image locale :
+Voir le [guide complet de l'atelier 8](ateliers/atelier8-docker/README.md). Depuis la racine du dépôt, construire l'image locale :
 
 ```powershell
 docker build -t demo .
@@ -152,7 +152,7 @@ curl http://localhost:8082/api/candidates
 
 ## Atelier 9 - Docker Compose
 
-Le fichier [docker-compose.yml](docker-compose.yml) orchestre Eureka, Candidat, Job, Gateway, MySQL, RabbitMQ et Keycloak.
+Voir le [guide complet de l'atelier 9](ateliers/atelier9-docker-compose/README.md). Le fichier [docker-compose.yml](docker-compose.yml) orchestre Eureka, Candidat, Job, Gateway, MySQL, RabbitMQ et Keycloak.
 
 Depuis la racine du dépôt, démarrer toute l’application :
 
@@ -293,6 +293,8 @@ Pop-Location
 - [Atelier 5 — RabbitMQ](ateliers/atelier5-rabbitmq/README.md)
 - [Atelier 6 — Sécurisation de la Gateway avec Keycloak](ateliers/atelier6-keycloak-gateway/README.md)
 - [Atelier 7 — Sécurisation du microservice Candidat avec Keycloak](ateliers/atelier7-keycloak-microservice/README.md)
+- [Atelier 8 — Dockerisation du microservice Candidat](ateliers/atelier8-docker/README.md)
+- [Atelier 9 — Orchestration avec Docker Compose](ateliers/atelier9-docker-compose/README.md)
 
 Les captures de validation sont rangées dans les dossiers `docs/images` de chaque atelier. Les diagrammes du projet se trouvent dans `documentation/diagrams`.
 
@@ -311,6 +313,8 @@ Les captures de validation sont rangées dans les dossiers `docs/images` de chaq
 │       ├── meeting/                  Node.js / Express
 │       └── notification/             Python / FastAPI
 ├── documentation/                    Diagrammes
+├── Dockerfile                        Dockerisation du microservice Candidat (Atelier 8)
+├── docker-compose.yml                Orchestration multi-conteneurs (Atelier 9)
 ├── setup-database.bat
 ├── start-all.bat
 └── test-all.bat
